@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
-import { Text, View } from "react-native";
+import { Text, View , FlatList} from "react-native";
+import styles from './style.js';
 
 export default function Index() {
   const [msg, setMsg] = useState("Carregando...");
@@ -19,6 +20,9 @@ export default function Index() {
     .then(json => setLista(json));
   }, []);
 
+  const renderItem = ({item}) => (
+    <Text style={styles.itemLista}>{item.nome}</Text>
+  )
   return (
     <View
       style={{
@@ -29,14 +33,19 @@ export default function Index() {
       }}
     >
       <View>
-        <Text style={{fontWeight: 'bold'}}>Rota dados:</Text>
-        <Text style={{color: 'blue'}}>{msg}</Text>
+        <Text style={styles.titulo}>Rota dados:</Text>
+        <Text style={styles.mensagem}>{msg}</Text>
       </View>
       <View>
-        <Text style={{fontWeight: 'bold'}}>Rota lista:</Text>
-        {lista.map(item => (
-          <Text key={item.id}>- {item.nome}</Text>
-        ))}
+        <Text style={styles.titulo}>Rota lista:</Text>
+        
+          <FlatList 
+          data={lista}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          
+          />
+      
       </View>
     </View>
   );
