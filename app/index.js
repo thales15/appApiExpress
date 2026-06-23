@@ -1,10 +1,11 @@
 import {useEffect, useState} from 'react';
-import { Text, View , FlatList} from "react-native";
+import { Text, View , FlatList, ScrollView} from "react-native";
 import styles from './style.js';
 
 export default function Index() {
   const [msg, setMsg] = useState("Carregando...");
   const [lista, setLista] = useState([]);
+  const [users, setUsers] = useState([]);
 
   useEffect(() => {
     const ip = '127.0.0.1';
@@ -18,6 +19,10 @@ export default function Index() {
     fetch(`http://${ip}:4000/lista`)
     .then(res => res.json())
     .then(json => setLista(json));
+
+      fetch(`http://${ip}:4000/usuarios`)
+      .then(res => res.json())
+      .then(json => setUsers(json));
   }, []);
 
   const renderItem = ({item}) => (
@@ -47,6 +52,18 @@ export default function Index() {
           />
       
       </View>
+
+       <Text >Dados</Text>
+      <ScrollView >
+        <View >
+
+          <View >
+            {users.map(user => (
+              <Text key={user.id}>{user.name} - {user.email} - {user.status}</Text>
+            ))}
+          </View>
+        </View>
+      </ScrollView>
     </View>
   );
 }
