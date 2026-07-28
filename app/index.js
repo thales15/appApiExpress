@@ -30,44 +30,49 @@ export default function Index() {
     <Text style={styles.itemLista}>{item.nome}</Text>
   )
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 20
-      }}
-    >
-      <Link href="/cadastro" asChild style={styles.botao}>
-        <TouchableOpacity>
-          <Text style={styles.botaoTexto}>Cadastrar usuários</Text>
-        </TouchableOpacity>
-      </Link>
-      <View>
-        <Text style={styles.titulo}>Rota dados:</Text>
-        <Text style={styles.mensagem}>{msg}</Text>
+    <ScrollView>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 20
+        }}
+      >
+        <Link href="/cadastro" asChild style={styles.botao}>
+          <TouchableOpacity>
+            <Text style={styles.botaoTexto}>Cadastrar usuários</Text>
+          </TouchableOpacity>
+        </Link>
+        <View>
+          <Text style={styles.titulo}>Rota dados:</Text>
+          <Text style={styles.mensagem}>{msg}</Text>
+        </View>
+        <View>
+          <Text style={styles.titulo}>Rota lista:</Text>
+
+          <FlatList
+            data={lista}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+            style={styles.lista}
+          />
+
+        </View>
+
+        <View>
+
+          <Text style={styles.titulo}>Dados</Text>
+
+          <View style={styles.lista}>
+
+            {users.map(user => (
+              <Text key={user.id} style={styles.itemLista}>{user.name} - {user.email} - {user.status}</Text>
+            ))}
+
+          </View>
+        </View>
       </View>
-      <View>
-        <Text style={styles.titulo}>Rota lista:</Text>
-
-        <FlatList
-          data={lista}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          style={styles.lista}
-        />
-
-      </View>
-
-      <Text style={styles.titulo}>Dados</Text>
-
-      <View style={styles.lista}>
-        <ScrollView>
-          {users.map(user => (
-            <Text key={user.id} style={styles.itemLista}>{user.name} - {user.email} - {user.status}</Text>
-          ))}
-        </ScrollView>
-      </View>
-    </View>
+    </ScrollView>
   );
 }

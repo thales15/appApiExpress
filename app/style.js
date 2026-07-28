@@ -11,6 +11,8 @@ const styles = StyleSheet.create({
         borderRadius: 8,
         textAlign: 'center',
         marginBottom: 16,
+        maxWidth: 170,
+        alignSelf: "center"
     },
 
     mensagem: {
@@ -35,6 +37,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: '#f3f5f6',
         marginBottom: 15,
+        textAlign:"center",
     },
 
     botao: {
